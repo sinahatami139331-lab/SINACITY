@@ -1,0 +1,12 @@
+[package]
+name = "sinacity"
+version = "1.0.0"
+description = "SINACITY Vice Bay"
+authors = ["SINACITY Team"]
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2" }
+
+[dependencies]
+tauri = { version = "2" }

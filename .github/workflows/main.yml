@@ -31,11 +31,19 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Install TypeScript
-        run: npm install --save-dev typescript
-
       - name: Build web app
         run: npm run build
+
+      - name: Create Capacitor JSON config
+        run: |
+          rm -f capacitor.config.ts
+          cat > capacitor.config.json <<'EOF'
+          {
+            "appId": "com.sinacity.game",
+            "appName": "SINACITY",
+            "webDir": "dist"
+          }
+          EOF
 
       - name: Add Android platform
         run: npx cap add android
